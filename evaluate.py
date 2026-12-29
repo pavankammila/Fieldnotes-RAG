@@ -54,7 +54,9 @@ if __name__ == "__main__":
         records = measure(library)
         result = ask(Query(question=QUESTION, compare=True))
         print(result["baseline"], result["answer"], flush=True)
-        with open("evidence.json", "w", encoding="utf8") as f:
+        if result["warning"]:
+            raise SystemExit(result["warning"])
+        with open("evaluation-run.json", "w", encoding="utf8") as f:
             json.dump(
                 {"stats": library.stats, "retrieval": records, "comparison": result},
                 f,

@@ -2,22 +2,27 @@ from threading import Lock
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from llama_cpp import Llama
+import httpx
+import os
 from pydantic import BaseModel, Field
 
 from engine import DATA, QUESTION, ROOT, Library
 
 app = FastAPI(title="Fieldnotes")
 library = Library()
-model = Llama(
-    model_path=str(DATA / "model.gguf"),
-    n_ctx=4096,
-    n_threads=2,
-    n_threads_batch=2,
-    chat_format="chatml",
-    verbose=False,
-)
-lock = Lock()
+local = os.getenv("LOCAL_QWEN") == "1"
+model_name = "Qwen 2.5 0.5B" if local else os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+if local:
+    from llama_cpp import Llama
+
+    model = Llama(
+        model_path=str(DATA / "model.gguf"),
+        n_ctx=4096,
+        n_threads=2,
+        n_threads_batch=2,
+        chat_format="chatml",
+        verbose=False,
+    )
 request_slot = Lock()
 
 
@@ -38,10 +43,31 @@ def generate(question, hits):
             + question,
         },
     ]
-    with lock:
+    if local:
         response = model.create_chat_completion(
             messages=messages, temperature=0, max_tokens=100
         )
+    else:
+        key = os.getenv("GROQ_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("Search only. Set GROQ_API_KEY on the server to enable answers.")
+        try:
+            result = httpx.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {key}"},
+                json={"model": model_name, "messages": messages, "temperature": 0, "max_tokens": 160},
+                timeout=20,
+            )
+            if result.status_code == 429:
+                raise RuntimeError("Groq rate limit reached. Try again later.")
+            if result.status_code in (401, 403):
+                raise RuntimeError("Groq denied access. Check the server API key.")
+            result.raise_for_status()
+            response = result.json()
+            if not response["choices"][0]["message"]["content"].strip():
+                raise ValueError()
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+            raise RuntimeError("Generation unavailable. Review the passages below.") from None
     return response["choices"][0]["message"]["content"].strip()
 
 
@@ -57,7 +83,7 @@ def home():
 
 @app.get("/api/library")
 def info():
-    return dict(**library.stats, example=QUESTION)
+    return dict(**library.stats, example=QUESTION, model=model_name, local=local)
 
 
 @app.post("/api/ask")
@@ -76,7 +102,12 @@ def answer_query(query: Query):
         hits = library.search(q)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    baseline = generate(q, []) if query.compare else None
-    # Keep the highest-ranked passage closest to the question.
-    answer = generate(q, hits[::-1])
-    return {"question": q, "baseline": baseline, "answer": answer, "sources": hits}
+    answer = baseline = warning = None
+    try:
+        answer = generate(q, hits[::-1])
+        if query.compare:
+            baseline = generate(q, [])
+    except RuntimeError as exc:
+        warning = "Local generation failed." if local else str(exc)
+    return {"question": q, "baseline": baseline, "answer": answer, "sources": hits,
+            "warning": warning, "model": model_name}

@@ -266,7 +266,7 @@
     <div id="status" role="status"></div>
     <div id="results"></div>
     <footer>
-      <span>Local inference · Qwen 2.5 0.5B</span
+      <span id="provider">Fieldnotes</span
       ><span>MiniLM / Chroma · Hybrid search</span>
     </footer>
   </main>
@@ -279,6 +279,8 @@
       return node;
     }
     const info = await fetch("/api/library").then((r) => r.json());
+    $("#provider").textContent = (info.local ? "Local · " : "Groq · ") + info.model;
+    if (!info.local) $("#status").textContent = "Questions and retrieved passages go to Groq for answers. Avoid private information.";
     $("#count").textContent =
       info.files + " documents · " + info.passages + " passages";
     for (const [name, value] of [
@@ -299,7 +301,7 @@
         status = $("#status");
       out.replaceChildren();
       $("#ask").disabled = true;
-      status.textContent = "Searching the collection and running Qwen locally…";
+      status.textContent = "Searching the collection…";
       try {
         const response = await fetch("/api/ask", {
           method: "POST",
@@ -317,7 +319,7 @@
               : "Could not generate an answer. Check the server log.",
           );
         const data = await response.json();
-        status.textContent = data.question;
+        status.textContent = [data.question, data.warning].filter(Boolean).join(" — ");
         const grid = add(out, "div", "");
         grid.className = "answers";
         for (const [title, answer] of [

@@ -53,7 +53,9 @@ class Library:
         self.tokenizer.no_padding()
         self.tokenizer.no_truncation()
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 2
+        options.intra_op_num_threads = 1
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
         self.net = ort.InferenceSession(
             str(DATA / "onnx/model.onnx"), options, providers=["CPUExecutionProvider"]
         )
