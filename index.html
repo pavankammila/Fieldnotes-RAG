@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Fieldnotes · Wonderland</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f5ec;
+      color: #193d34;
+      font: 16px/1.55 system-ui;
+    }
+    main {
+      width: min(1020px, 90%);
+      margin: auto;
+    }
+    header,
+    footer,
+    .row,
+    nav,
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    header,
+    footer {
+      padding: 22px 0;
+      border-bottom: 1px solid #bfc8b9;
+    }
+    header b {
+      font: bold 27px Georgia;
+      letter-spacing: -1px;
+    }
+    small,
+    footer,
+    .tag {
+      font: 600 11px/1.6 monospace;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+    }
+    .tag {
+      color: #a04421;
+    }
+    section {
+      position: relative;
+      padding: 65px 0 30px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font: normal clamp(46px, 6vw, 82px) / 1.05 Georgia;
+      letter-spacing: -0.055em;
+      margin: 14px 0;
+    }
+    h1 i {
+      color: #b54821;
+    }
+    svg {
+      position: absolute;
+      right: 3%;
+      width: 24%;
+      top: 9%;
+      transform: rotate(17deg);
+    }
+    form,
+    article,
+    details {
+      background: #fffef9;
+      border: 1px solid #c5cabc;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    form {
+      box-shadow: 0 6px 0 #e9e8dc;
+      border-color: #82988b;
+    }
+    textarea {
+      background: none;
+      border: none;
+      color: inherit;
+      font: 23px/1.4 Georgia;
+      width: 100%;
+      resize: vertical;
+    }
+    button {
+      border: none;
+      background: #184d3e;
+      color: white;
+      border-radius: 9px;
+      padding: 13px 22px;
+      cursor: pointer;
+      font: 600 15px system-ui;
+    }
+    button:hover {
+      background: #a24424;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }
+    input {
+      accent-color: #184d3e;
+      width: 17px;
+      height: 17px;
+      vertical-align: middle;
+    }
+    label {
+      font-size: 14px;
+    }
+    nav {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      margin: 24px 0 40px;
+      gap: 9px;
+    }
+    nav button {
+      background: transparent;
+      color: inherit;
+      border: 1px solid #bfc8b9;
+      border-radius: 30px;
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+    nav button:hover {
+      color: white;
+    }
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: 16px;
+    }
+    article:first-child {
+      background: #e1eddf;
+    }
+    article p,
+    details p {
+      font: 20px/1.55 Georgia;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      font: 30px Georgia;
+      margin: 30px 0 16px;
+    }
+    summary {
+      cursor: pointer;
+      display: list-item;
+    }
+    summary small {
+      float: right;
+    }
+    details {
+      margin: 9px 0;
+      padding: 15px 20px;
+    }
+    details p {
+      font-size: 18px;
+    }
+    footer {
+      border-top: 1px solid #bfc8b9;
+      border-bottom: none;
+      margin: 45px 0;
+      color: #526659;
+    }
+    #status {
+      font-weight: 600;
+    }
+    @media (max-width: 700px) {
+      svg {
+        display: none;
+      }
+      section {
+        padding-top: 38px;
+      }
+      .row,
+      footer {
+        flex-wrap: wrap;
+      }
+      header small {
+        text-align: right;
+      }
+      summary small {
+        float: none;
+        display: block;
+      }
+      form {
+        padding: 16px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>❦ Fieldnotes</b><small id="count">Opening library…</small>
+    </header>
+    <section>
+      <div class="tag">Reading room &nbsp; / &nbsp; Vol. 01</div>
+      <h1>Ask <i>Wonderland.</i></h1>
+      <p>
+        Explore Lewis Carroll’s novel and the Fieldnotes guide.<br />Trace each
+        answer back to the page.
+      </p>
+      <svg
+        viewBox="0 0 240 210"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <defs>
+          <path
+            id="tick"
+            d="M120 46v11 M120 177v11 M49 117h11 M180 117h11"
+            stroke-width="3"
+          />
+        </defs>
+        <circle cx="120" cy="18" r="15" stroke-width="3" />
+        <path d="M110 24h20v12h-20z" fill="#193d34" />
+        <g transform="translate(0 -1)">
+          <circle cx="120" cy="117" r="82" fill="#f1e3c3" stroke-width="3" />
+          <circle cx="120" cy="117" r="76" />
+          <circle
+            cx="120"
+            cy="117"
+            r="66"
+            stroke-dasharray="1 5.91"
+            stroke-width="5"
+          />
+          <use href="#tick" />
+          <use href="#tick" transform="rotate(30 120 117)" />
+          <use href="#tick" transform="rotate(60 120 117)" />
+          <path d="M120 65v88" stroke-width="4" />
+          <path d="M86 143l76-58" stroke="#b54821" stroke-width="2" />
+          <circle cx="120" cy="117" r="6" fill="#b54821" />
+        </g>
+        <path
+          d="M22 39v32M6 55h32M210 149v36M192 167h36M193 12v24M181 24h24"
+          stroke="#b54821"
+          stroke-width="2"
+        />
+      </svg>
+    </section>
+    <form>
+      <textarea
+        required
+        maxlength="300"
+        rows="2"
+        aria-label="Question"
+        id="q"
+        placeholder="Ask about a character, scene, or reading note…"
+      ></textarea>
+      <div class="row">
+        <label
+          ><input id="compare" type="checkbox" checked /> Compare with plain
+          LLM</label
+        ><button id="ask">Ask library</button>
+      </div>
+    </form>
+    <nav aria-label="Example questions"><small>Try</small></nav>
+    <div id="status" role="status"></div>
+    <div id="results"></div>
+    <footer>
+      <span>Local inference · Qwen 2.5 0.5B</span
+      ><span>MiniLM / Chroma · Hybrid search</span>
+    </footer>
+  </main>
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    function add(parent, tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    const info = await fetch("/api/library").then((r) => r.json());
+    $("#count").textContent =
+      info.files + " documents · " + info.passages + " passages";
+    for (const [name, value] of [
+      ["Catalog code", info.example],
+      ["Croquet", "What did the players use as mallets in the croquet game?"],
+      ["The tea party", "Why is it always six o’clock at the tea party?"],
+      ["The trial", "Who was accused of stealing the tarts?"],
+    ]) {
+      add($("nav"), "button", name).onclick = () => {
+        $("#q").value = value;
+        $("#q").focus();
+      };
+    }
+    $("#q").value = info.example;
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const out = $("#results"),
+        status = $("#status");
+      out.replaceChildren();
+      $("#ask").disabled = true;
+      status.textContent = "Searching the collection and running Qwen locally…";
+      try {
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: $("#q").value,
+            compare: $("#compare").checked,
+          }),
+        });
+        if (response.status === 429) throw Error("The library is answering another question. Please retry shortly.");
+        if (!response.ok)
+          throw Error(
+            response.status === 422
+              ? "Enter a question."
+              : "Could not generate an answer. Check the server log.",
+          );
+        const data = await response.json();
+        status.textContent = data.question;
+        const grid = add(out, "div", "");
+        grid.className = "answers";
+        for (const [title, answer] of [
+          ["With retrieval", data.answer],
+          ["Without retrieval", data.baseline],
+        ]) {
+          if (answer === null) continue;
+          const card = add(grid, "article", "");
+          add(card, "small", title);
+          add(card, "p", answer);
+        }
+        add(out, "h2", "Retrieved passages");
+        add(
+          out,
+          "p",
+          "Expand to verify the answer. Ranked by cosine similarity and BM25 keyword match. Scores do not measure accuracy.",
+        );
+        for (const h of data.sources) {
+          const d = add(out, "details", ""),
+            s = add(d, "summary", h.title);
+          add(
+            s,
+            "small",
+            h.file +
+              " · part " +
+              h.part +
+              " · cos " +
+              h.score.toFixed(3) +
+              " · BM25 " +
+              h.bm25,
+          );
+          add(d, "p", h.text);
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        $("#ask").disabled = false;
+      }
+    };
+  </script>
+</html>
